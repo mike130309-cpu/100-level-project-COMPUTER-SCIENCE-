@@ -1,0 +1,240 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-title: #181818;
+    --bg-activity: #333333;
+    --bg-sidebar: #252526;
+    --bg-editor: #1e1e1e;
+    --bg-status: #007acc;
+    --text-main: #cccccc;
+    --text-muted: #858585;
+    --border-color: #3e3e42;
+    --accent-blue: #007fd4;
+}
+
+body {
+    background-color: var(--bg-editor);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.vscode-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.main-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.title-bar {
+    height: 35px;
+    background-color: var(--bg-title);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #111;
+}
+
+.menu-items {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vs-logo {
+    height: 18px;
+    width: auto;
+    margin-right: 5px;
+}
+
+.menu-link {
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.menu-link:hover {
+    color: white;
+}
+
+.search-container {
+    margin: 0 auto;
+    width: 350px;
+}
+
+.title-search {
+    width: 100%;
+    background-color: #2c2c2c;
+    border: 1px solid #3e3e42;
+    color: #cccccc;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 13px;
+    outline: none;
+    text-align: center;
+}
+
+.window-controls {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.activity-bar {
+    width: 50px;
+    background-color: var(--bg-activity);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-right: 1px solid var(--border-color);
+}
+
+.icon {
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0.6;
+    filter: grayscale(100%);
+}
+
+.icon:hover, .icon.active {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+.icon.active {
+    border-left: 2px solid white;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-header {
+    padding: 10px 20px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+}
+
+.file-item {
+    padding: 5px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-item:hover {
+    background-color: #2a2d2e;
+}
+
+.file-item.active {
+    background-color: #37373d;
+}
+
+.editor-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-tabs {
+    display: flex;
+    background-color: var(--bg-sidebar);
+    height: 35px;
+}
+
+.tab {
+    padding: 0 15px;
+    background-color: #2d2d2d;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.tab.active {
+    background-color: var(--bg-editor);
+    color: white;
+    border-top: 1px solid var(--accent-blue);
+}
+
+.editor-content {
+    display: flex;
+    flex: 1;
+    background-color: var(--bg-editor);
+}
+
+.line-numbers {
+    width: 45px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #858585;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    line-height: 22px;
+    user-select: none;
+}
+
+.code-lines {
+    flex: 1;
+    padding-top: 10px;
+    padding-left: 10px;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.line {
+    min-height: 22px;
+}
+
+.status-bar {
+    height: 22px;
+    background-color: var(--bg-status);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.status-left, .status-right {
+    display: flex;
+    gap: 15px;
+}
+
+.status-item {
+    cursor: pointer;
+}
+
+.status-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
